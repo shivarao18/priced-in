@@ -66,19 +66,4 @@ pytest && ruff check .
 python -m mcp_server.server   # expose parlay_math + data tools to any MCP client
 ```
 
-## Why this project exists (the resume story)
 
-This is the live-product project from `../profile-roadmap.md` (the `smartspend-agent` repo remains as the architectural reference implementation). What it demonstrates that no FPL/betting tool on the market does:
-
-1. **Persona engineering with evals** — roast intensity calibration, "punch at the decision, never the person," tone consistency as CI-gated rubric criteria. Public examples of persona evals basically don't exist; this builds one.
-2. **Safety guardrails with teeth** — deterministic distress detection driving a persona switch, eval-gated so a regression that roasts a vulnerable user fails the build.
-3. **Honest epistemics as product** — the agent says "I can't tell you this bet loses; I can tell you your reasons are already in the price." That line is enforced by eval criteria.
-4. **Deterministic math under a nondeterministic model** — all numbers come from tools; the model is never trusted with arithmetic; evals verify it.
-
-## Making this its own GitHub repo
-
-```bash
-cd priced-in
-git init && git add -A && git commit -m "Initial scaffold"
-gh repo create priced-in --public --source=. --push
-```
