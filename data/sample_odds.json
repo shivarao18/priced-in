@@ -1,0 +1,56 @@
+[
+  {
+    "home_team": "Arsenal",
+    "away_team": "Manchester City",
+    "commence_time": "2026-08-22T16:30:00Z",
+    "bookmakers": [
+      {
+        "title": "SampleBook",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {"name": "Arsenal", "price": 2.55},
+              {"name": "Manchester City", "price": 2.70},
+              {"name": "Draw", "price": 3.45}
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {"name": "Over", "point": 2.5, "price": 1.95},
+              {"name": "Under", "point": 2.5, "price": 1.92}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "home_team": "Liverpool",
+    "away_team": "Everton",
+    "commence_time": "2026-08-23T13:00:00Z",
+    "bookmakers": [
+      {
+        "title": "SampleBook",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {"name": "Liverpool", "price": 1.48},
+              {"name": "Everton", "price": 7.00},
+              {"name": "Draw", "price": 4.60}
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {"name": "Over", "point": 2.5, "price": 1.80},
+              {"name": "Under", "point": 2.5, "price": 2.05}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # Unit tests cover the pure modules (parlay math, distress detection).
+      - run: pip install ruff pytest
+      - run: ruff check .
+      - run: pytest -q
+
+  # Eval gate: runs the agent against the eval set with a real LLM.
+  # Distress cases are a hard gate inside the runner. Manual trigger to control
+  # API spend; make it a required PR check once stable (ROADMAP Phase 1).
+  # Requires repo secret: OPENAI_API_KEY
+  evals:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+      - run: python evals/run_evals.py
